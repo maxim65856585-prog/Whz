@@ -1,0 +1,1810 @@
+-- ==========================================
+-- MM2 CHRISTMAS SCRIPT | AUTHOR: @scriptflex
+-- ==========================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+local Stats = game:GetService("Stats")
+local TweenService = game:GetService("TweenService")
+
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+
+-- 30 ключей доступа
+local ValidKeys = {
+    ["93cba7f8-bdf8-456a-8c21-7e4d9a62f105"] = true,
+    ["a71d9c32-4e8b-4f61-9a25-c3d8e7b10264"] = true,
+    ["b82e6a41-9f3c-47d2-8b15-a6e9c04f7231"] = true,
+    ["c34f8b92-1d6a-4e75-9c20-f8a3b61d4527"] = true,
+    ["d51a7e83-2c9b-46f1-a835-7d4e0b92c613"] = true,
+    ["e62b9f14-3a7d-458c-b621-9f04d8a73512"] = true,
+    ["f73c0a25-4b8e-469d-8723-a1c5e9f60438"] = true,
+    ["123e4a56-789b-4cde-8f01-23456789abcd"] = true,
+    ["234f5b67-89ac-4def-9012-3456789abcde"] = true,
+    ["345a6c78-9abd-4ef0-a123-456789abcdef"] = true,
+    ["456b7d89-abce-4012-b345-6789abcdef01"] = true,
+    ["567c8e90-bcdf-4123-c456-789abcdef012"] = true,
+    ["678d9fa1-cde0-4234-d567-89abcdef0123"] = true,
+    ["789e0ab2-def1-4345-e678-9abcdef01234"] = true,
+    ["89af1bc3-ef02-4456-f789-abcdef012345"] = true,
+    ["9ab02cd4-f013-4567-8a90-bcdef0123456"] = true,
+    ["ab123de5-0124-4678-9b01-cdef01234567"] = true,
+    ["bc234ef6-1235-4789-ac12-def012345678"] = true,
+    ["cd345f07-2346-489a-bd23-ef0123456789"] = true,
+    ["de456018-3457-49ab-ce34-f0123456789a"] = true,
+    ["ef567129-4568-4abc-df45-f0123456789ab"] = true,
+    ["f067823a-5679-4bcd-8056-123456789abc"] = true,
+    ["0178934b-678a-4cde-9167-23456789abcd"] = true,
+    ["1289a45c-789b-4def-a278-3456789abcde"] = true,
+    ["239ab56d-89ac-4012-b389-456789abcdef"] = true,
+    ["34abc67e-9abd-4123-c49a-56789abcdef0"] = true,
+    ["45bcd78f-abce-4234-d5ab-6789abcdef01"] = true,
+    ["56cde890-bcdf-4345-e6bc-789abcdef012"] = true,
+    ["67def901-cde0-4456-f7cd-89abcdef0123"] = true,
+    ["78ef0a12-def1-4345-e678-9abcdef01234"] = true,
+}
+
+local KeyList = {
+    "93cba7f8-bdf8-456a-8c21-7e4d9a62f105",
+    "a71d9c32-4e8b-4f61-9a25-c3d8e7b10264",
+    "b82e6a41-9f3c-47d2-8b15-a6e9c04f7231",
+    "c34f8b92-1d6a-4e75-9c20-f8a3b61d4527",
+    "d51a7e83-2c9b-46f1-a835-7d4e0b92c613",
+    "e62b9f14-3a7d-458c-b621-9f04d8a73512",
+    "f73c0a25-4b8e-469d-8723-a1c5e9f60438",
+    "123e4a56-789b-4cde-8f01-23456789abcd",
+    "234f5b67-89ac-4def-9012-3456789abcde",
+    "345a6c78-9abd-4ef0-a123-456789abcdef",
+    "456b7d89-abce-4012-b345-6789abcdef01",
+    "567c8e90-bcdf-4123-c456-789abcdef012",
+    "678d9fa1-cde0-4234-d567-89abcdef0123",
+    "789e0ab2-def1-4345-e678-9abcdef01234",
+    "89af1bc3-ef02-4456-f789-abcdef012345",
+    "9ab02cd4-f013-4567-8a90-bcdef0123456",
+    "ab123de5-0124-4678-9b01-cdef01234567",
+    "bc234ef6-1235-4789-ac12-def012345678",
+    "cd345f07-2346-489a-bd23-ef0123456789",
+    "de456018-3457-49ab-ce34-f0123456789a",
+    "ef567129-4568-4abc-df45-f0123456789ab",
+    "f067823a-5679-4bcd-8056-123456789abc",
+    "0178934b-678a-4cde-9167-23456789abcd",
+    "1289a45c-789b-4def-a278-3456789abcde",
+    "239ab56d-89ac-4012-b389-456789abcdef",
+    "34abc67e-9abd-4123-c49a-56789abcdef0",
+    "45bcd78f-abce-4234-d5ab-6789abcdef01",
+    "56cde890-bcdf-4345-e6bc-789abcdef012",
+    "67def901-cde0-4456-f7cd-89abcdef0123",
+    "78ef0a12-def1-4345-e678-9abcdef01234",
+}
+
+local VisualColors = {
+    ["Красный"] = Color3.fromRGB(255, 48, 68),
+    ["Золотой"] = Color3.fromRGB(255, 205, 80),
+    ["Ледяной"] = Color3.fromRGB(130, 225, 255),
+    ["Изумруд"] = Color3.fromRGB(65, 235, 140),
+    ["Фиолетовый"] = Color3.fromRGB(185, 95, 255),
+}
+
+local MenuThemes = {
+    ["Новогодний рубин"] = {
+        Bg = Color3.fromRGB(16, 10, 14),
+        Panel = Color3.fromRGB(26, 15, 21),
+        AccentRed = Color3.fromRGB(215, 38, 56),
+        AccentGold = Color3.fromRGB(255, 200, 87),
+        SnowWhite = Color3.fromRGB(245, 248, 255),
+    },
+    ["Ледяной иней"] = {
+        Bg = Color3.fromRGB(10, 18, 28),
+        Panel = Color3.fromRGB(17, 30, 46),
+        AccentRed = Color3.fromRGB(56, 165, 255),
+        AccentGold = Color3.fromRGB(185, 240, 255),
+        SnowWhite = Color3.fromRGB(240, 248, 255),
+    },
+    ["Золотая полночь"] = {
+        Bg = Color3.fromRGB(14, 13, 10),
+        Panel = Color3.fromRGB(25, 22, 16),
+        AccentRed = Color3.fromRGB(210, 155, 45),
+        AccentGold = Color3.fromRGB(255, 218, 105),
+        SnowWhite = Color3.fromRGB(255, 250, 235),
+    },
+}
+
+local MenuSizes = {
+    ["Компактный"] = UDim2.new(0, 470, 0, 360),
+    ["Стандартный"] = UDim2.new(0, 540, 0, 420),
+    ["Большой"] = UDim2.new(0, 620, 0, 480),
+}
+
+local Config = {
+    Unlocked = false,
+    ESP = {
+        Enabled = false,
+        BoxMode = "Corner",
+        Names = false,
+        Health = false,
+        Chams = false,
+    },
+    Aimbot = {
+        Enabled = false,
+        AutoShoot = false,
+        Smoothness = 0,
+    },
+    AutoPickupGun = false,
+    GunPickupRange = 2000,
+    FlingPlayers = false,
+    FlingRoleTarget = false,
+    AntiFling = false,
+    Movement = {
+        WalkSpeedEnabled = false,
+        WalkSpeed = 16,
+        BhopEnabled = false,
+        BhopPower = 10.0,
+        Noclip = false,
+    },
+    AutoFarm = {
+        Enabled = false,
+        Speed = 25,
+    },
+    Visuals = {
+        ColorName = "Красный",
+        Wings = false,
+        Aura = false,
+        ChineseHat = false,
+        Fog = false,
+        SkyMode = "По умолчанию",
+        BubkaBobSahur = false,
+    },
+    UI = {
+        Open = false,
+        ActiveTab = "ESP",
+        ThemeName = "Новогодний рубин",
+        SizeName = "Стандартный",
+        WatermarkEnabled = true,
+    }
+}
+
+local function GetVisualColor()
+    return VisualColors[Config.Visuals.ColorName] or VisualColors["Красный"]
+end
+
+local function GetScriptAvatar()
+    if typeof(getcustomasset) == "function" and typeof(isfile) == "function" then
+        if isfile("1000048639.png") then
+            local ok, asset = pcall(getcustomasset, "1000048639.png")
+            if ok and asset then
+                return asset
+            end
+        end
+    end
+    return "rbxassetid://0"
+end
+
+local SCRIPT_AVATAR = GetScriptAvatar()
+
+-- ==========================================
+-- ЦВЕТА И УВЕДОМЛЕНИЯ UI
+-- ==========================================
+local Theme = MenuThemes[Config.UI.ThemeName]
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MM2_Christmas_ScriptFlex"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local parentOk = pcall(function()
+    ScreenGui.Parent = game:GetService("CoreGui")
+end)
+if not parentOk then
+    ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local function AddCorner(inst, rad)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, rad or 8)
+    c.Parent = inst
+end
+
+local function AddStroke(inst, color, thick)
+    local s = Instance.new("UIStroke")
+    s.Color = color or Theme.AccentRed
+    s.Thickness = thick or 1.4
+    s.Parent = inst
+end
+
+local function ShowNotification(message)
+    local notif = Instance.new("Frame")
+    notif.Size = UDim2.new(0, 310, 0, 44)
+    notif.Position = UDim2.new(1, 20, 1, -70)
+    notif.BackgroundColor3 = Theme.Panel
+    notif.ZIndex = 60
+    notif.Parent = ScreenGui
+    AddCorner(notif, 10)
+    AddStroke(notif, Theme.AccentGold, 1.6)
+
+    local lbl = Instance.new("TextLabel")
+    lbl.Size = UDim2.new(1, -16, 1, 0)
+    lbl.Position = UDim2.new(0, 8, 0, 0)
+    lbl.BackgroundTransparency = 1
+    lbl.TextColor3 = Theme.SnowWhite
+    lbl.Font = Enum.Font.GothamBold
+    lbl.TextSize = 12
+    lbl.TextWrapped = true
+    lbl.Text = "🎄 " .. tostring(message)
+    lbl.ZIndex = 61
+    lbl.Parent = notif
+
+    local enterTween = TweenService:Create(notif, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        Position = UDim2.new(1, -326, 1, -70)
+    })
+    enterTween:Play()
+
+    task.delay(2.4, function()
+        if notif and notif.Parent then
+            local leaveTween = TweenService:Create(notif, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                Position = UDim2.new(1, 20, 1, -70)
+            })
+            leaveTween:Play()
+            leaveTween.Completed:Connect(function()
+                notif:Destroy()
+            end)
+        end
+    end)
+end
+
+-- ==========================================
+-- ВИЗУАЛЫ: КРЫЛЬЯ, АУРА, ШЛЯПА, БУБКА БОБ ТУНГ ТУНГ САХУР
+-- ==========================================
+local VisualModel = Instance.new("Folder")
+VisualModel.Name = "ScriptFlex_Visuals"
+VisualModel.Parent = Workspace
+
+local WingParts = {Left = {}, Right = {}}
+local AuraParts = {}
+local HatParts = {}
+local SahurParts = {}
+
+local function ClearFolderChildren(folder)
+    for _, child in ipairs(folder:GetChildren()) do
+        child:Destroy()
+    end
+end
+
+local function MakeVisualPart(size, color, material, transparency)
+    local p = Instance.new("Part")
+    p.Size = size
+    p.Color = color
+    p.Material = material or Enum.Material.Neon
+    p.Transparency = transparency or 0
+    p.Anchored = true
+    p.CanCollide = false
+    p.CastShadow = false
+    p.Parent = VisualModel
+    return p
+end
+
+local function BuildVisualRig()
+    ClearFolderChildren(VisualModel)
+    WingParts = {Left = {}, Right = {}}
+    AuraParts = {}
+    HatParts = {}
+    SahurParts = {}
+
+    local col = GetVisualColor()
+
+    -- Крылья
+    for i = 1, 4 do
+        local len = 2.6 - (i - 1) * 0.42
+        local thick = 0.14
+        local lp = MakeVisualPart(Vector3.new(len, 0.42, thick), col, Enum.Material.Neon, 0.1)
+        local rp = MakeVisualPart(Vector3.new(len, 0.42, thick), col, Enum.Material.Neon, 0.1)
+        table.insert(WingParts.Left, {part = lp, index = i, len = len})
+        table.insert(WingParts.Right, {part = rp, index = i, len = len})
+    end
+
+    -- Аура
+    local ring = MakeVisualPart(Vector3.new(5.6, 0.12, 5.6), col, Enum.Material.Neon, 0.35)
+    local inner = MakeVisualPart(Vector3.new(4.2, 0.08, 4.2), Theme.SnowWhite, Enum.Material.ForceField, 0.45)
+    local att = Instance.new("Attachment")
+    att.Parent = ring
+    local particles = Instance.new("ParticleEmitter")
+    particles.Color = ColorSequence.new(col, Theme.SnowWhite)
+    particles.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0)})
+    particles.Lifetime = NumberRange.new(0.6, 1.2)
+    particles.Rate = 24
+    particles.Speed = NumberRange.new(1, 3)
+    particles.Parent = att
+    table.insert(AuraParts, {ring = ring, inner = inner, particles = particles})
+
+    -- Китайская шляпа
+    local brim = MakeVisualPart(Vector3.new(4.8, 0.12, 4.8), col, Enum.Material.SmoothPlastic, 0.05)
+    Instance.new("CylinderMesh").Parent = brim
+    local cone1 = MakeVisualPart(Vector3.new(3.3, 0.45, 3.3), col, Enum.Material.SmoothPlastic, 0.05)
+    local cone2 = MakeVisualPart(Vector3.new(2.1, 0.45, 2.1), Theme.SnowWhite, Enum.Material.SmoothPlastic, 0.05)
+    local tip = MakeVisualPart(Vector3.new(0.85, 0.45, 0.85), col, Enum.Material.Neon, 0.05)
+    table.insert(HatParts, {brim = brim, cone1 = cone1, cone2 = cone2, tip = tip})
+
+    -- Модель игрока "Бубка боб тунг тунг сахур"
+    local bobBody = MakeVisualPart(Vector3.new(3.2, 4.6, 3.2), Color3.fromRGB(178, 112, 58), Enum.Material.Wood, 0)
+    Instance.new("SpecialMesh", bobBody).MeshType = Enum.MeshType.Sphere
+
+    local band1 = MakeVisualPart(Vector3.new(3.32, 0.35, 3.32), col, Enum.Material.Neon, 0.05)
+    Instance.new("CylinderMesh").Parent = band1
+    local band2 = MakeVisualPart(Vector3.new(3.32, 0.35, 3.32), Theme.SnowWhite, Enum.Material.SmoothPlastic, 0.05)
+    Instance.new("CylinderMesh").Parent = band2
+
+    local eyeL = MakeVisualPart(Vector3.new(0.55, 0.75, 0.35), Theme.SnowWhite, Enum.Material.Neon, 0)
+    local pupilL = MakeVisualPart(Vector3.new(0.26, 0.38, 0.4), Color3.fromRGB(20, 20, 25), Enum.Material.SmoothPlastic, 0)
+    local eyeR = MakeVisualPart(Vector3.new(0.55, 0.75, 0.35), Theme.SnowWhite, Enum.Material.Neon, 0)
+    local pupilR = MakeVisualPart(Vector3.new(0.26, 0.38, 0.4), Color3.fromRGB(20, 20, 25), Enum.Material.SmoothPlastic, 0)
+
+    local sahurHat = MakeVisualPart(Vector3.new(2.3, 1.3, 2.3), col, Enum.Material.SmoothPlastic, 0)
+    Instance.new("SpecialMesh", sahurHat).MeshType = Enum.MeshType.Head
+
+    local clubArmL = MakeVisualPart(Vector3.new(0.65, 2.3, 0.65), Color3.fromRGB(150, 88, 42), Enum.Material.Wood, 0)
+    local clubArmR = MakeVisualPart(Vector3.new(0.65, 2.3, 0.65), Color3.fromRGB(150, 88, 42), Enum.Material.Wood, 0)
+
+    table.insert(SahurParts, {
+        body = bobBody,
+        band1 = band1,
+        band2 = band2,
+        eyeL = eyeL,
+        pupilL = pupilL,
+        eyeR = eyeR,
+        pupilR = pupilR,
+        hat = sahurHat,
+        armL = clubArmL,
+        armR = clubArmR,
+    })
+end
+
+BuildVisualRig()
+
+local OriginalLighting = {
+    FogColor = Lighting.FogColor,
+    FogStart = Lighting.FogStart,
+    FogEnd = Lighting.FogEnd,
+    Ambient = Lighting.Ambient,
+    OutdoorAmbient = Lighting.OutdoorAmbient,
+    ClockTime = Lighting.ClockTime,
+}
+
+local SkyInstances = {}
+local function EnsureSkies()
+    if SkyInstances.Christmas then return end
+
+    local christmasSky = Instance.new("Sky")
+    christmasSky.Name = "ScriptFlex_ChristmasSky"
+    christmasSky.SkyboxBk = "rbxassetid://159454299"
+    christmasSky.SkyboxDn = "rbxassetid://159454296"
+    christmasSky.SkyboxFt = "rbxassetid://159454303"
+    christmasSky.SkyboxLf = "rbxassetid://159454293"
+    christmasSky.SkyboxRt = "rbxassetid://159454307"
+    christmasSky.SkyboxUp = "rbxassetid://159454310"
+    christmasSky.Parent = Lighting
+    SkyInstances.Christmas = christmasSky
+
+    local auroraSky = Instance.new("Sky")
+    auroraSky.Name = "ScriptFlex_AuroraSky"
+    auroraSky.SkyboxBk = "rbxassetid://12064107"
+    auroraSky.SkyboxDn = "rbxassetid://12064152"
+    auroraSky.SkyboxFt = "rbxassetid://12064121"
+    auroraSky.SkyboxLf = "rbxassetid://12063984"
+    auroraSky.SkyboxRt = "rbxassetid://12064115"
+    auroraSky.SkyboxUp = "rbxassetid://12064131"
+    auroraSky.Parent = Lighting
+    SkyInstances.Aurora = auroraSky
+
+    local rubySky = Instance.new("Sky")
+    rubySky.Name = "ScriptFlex_RubySky"
+    rubySky.SkyboxBk = "rbxassetid://149397692"
+    rubySky.SkyboxDn = "rbxassetid://149397686"
+    rubySky.SkyboxFt = "rbxassetid://149397707"
+    rubySky.SkyboxLf = "rbxassetid://149397698"
+    rubySky.SkyboxRt = "rbxassetid://149397713"
+    rubySky.SkyboxUp = "rbxassetid://149397718"
+    rubySky.Parent = Lighting
+    SkyInstances.Ruby = rubySky
+end
+
+local function ApplySkyAndFog()
+    if not Config.Unlocked then return end
+    EnsureSkies()
+
+    local vColor = GetVisualColor()
+
+    if Config.Visuals.Fog then
+        Lighting.FogColor = vColor
+        Lighting.FogStart = 25
+        Lighting.FogEnd = 190
+    else
+        Lighting.FogColor = OriginalLighting.FogColor
+        Lighting.FogStart = OriginalLighting.FogStart
+        Lighting.FogEnd = OriginalLighting.FogEnd
+    end
+
+    for _, s in pairs(SkyInstances) do
+        s.Parent = nil
+    end
+
+    local mode = Config.Visuals.SkyMode
+    if mode == "Новогодняя ночь" then
+        SkyInstances.Christmas.Parent = Lighting
+        Lighting.ClockTime = 1.5
+        Lighting.Ambient = Color3.fromRGB(45, 65, 110)
+        Lighting.OutdoorAmbient = Color3.fromRGB(60, 85, 135)
+    elseif mode == "Северное сияние" then
+        SkyInstances.Aurora.Parent = Lighting
+        Lighting.ClockTime = 2.0
+        Lighting.Ambient = Color3.fromRGB(40, 110, 95)
+        Lighting.OutdoorAmbient = Color3.fromRGB(50, 130, 115)
+    elseif mode == "Рубиновый закат" then
+        SkyInstances.Ruby.Parent = Lighting
+        Lighting.ClockTime = 18.2
+        Lighting.Ambient = Color3.fromRGB(115, 35, 55)
+        Lighting.OutdoorAmbient = Color3.fromRGB(145, 45, 65)
+    else
+        Lighting.ClockTime = OriginalLighting.ClockTime
+        Lighting.Ambient = OriginalLighting.Ambient
+        Lighting.OutdoorAmbient = OriginalLighting.OutdoorAmbient
+    end
+end
+
+local function UpdateVisualColorsAndRig()
+    local col = GetVisualColor()
+    for _, item in ipairs(WingParts.Left) do
+        item.part.Color = col
+    end
+    for _, item in ipairs(WingParts.Right) do
+        item.part.Color = col
+    end
+    for _, aura in ipairs(AuraParts) do
+        aura.ring.Color = col
+        aura.particles.Color = ColorSequence.new(col, Theme.SnowWhite)
+    end
+    for _, hat in ipairs(HatParts) do
+        hat.brim.Color = col
+        hat.cone1.Color = col
+        hat.tip.Color = col
+    end
+    for _, s in ipairs(SahurParts) do
+        s.band1.Color = col
+        s.hat.Color = col
+    end
+    ApplySkyAndFog()
+end
+
+local function UpdateCharacterVisuals(now)
+    local char = LocalPlayer.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    local head = char and char:FindFirstChild("Head")
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+    local active = Config.Unlocked and char ~= nil and root ~= nil and hum ~= nil and hum.Health > 0
+
+    -- Крылья
+    for _, item in ipairs(WingParts.Left) do
+        if active and Config.Visuals.Wings then
+            local flap = math.sin(now * 6 - item.index * 0.35) * 0.28 - 0.12
+            local spread = 0.35 + (item.index - 1) * 0.14
+            local offset = CFrame.new(0, 0.75 - (item.index - 1) * 0.25, 0.55)
+                * CFrame.Angles(0, math.rad(18 + spread * 45), flap)
+                * CFrame.new(-item.len * 0.5, 0, 0)
+            item.part.CFrame = root.CFrame * offset
+        else
+            item.part.CFrame = CFrame.new(0, -500, 0)
+        end
+    end
+
+    for _, item in ipairs(WingParts.Right) do
+        if active and Config.Visuals.Wings then
+            local flap = math.sin(now * 6 - item.index * 0.35) * 0.28 - 0.12
+            local spread = 0.35 + (item.index - 1) * 0.14
+            local offset = CFrame.new(0, 0.75 - (item.index - 1) * 0.25, 0.55)
+                * CFrame.Angles(0, -math.rad(18 + spread * 45), -flap)
+                * CFrame.new(item.len * 0.5, 0, 0)
+            item.part.CFrame = root.CFrame * offset
+        else
+            item.part.CFrame = CFrame.new(0, -500, 0)
+        end
+    end
+
+    -- Аура
+    for _, aura in ipairs(AuraParts) do
+        if active and Config.Visuals.Aura then
+            aura.ring.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.2, 0)) * CFrame.Angles(0, now * 2.2, 0)
+            aura.inner.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.15, 0)) * CFrame.Angles(0, -now * 3.1, 0)
+            aura.particles.Enabled = true
+        else
+            aura.ring.CFrame = CFrame.new(0, -500, 0)
+            aura.inner.CFrame = CFrame.new(0, -500, 0)
+            aura.particles.Enabled = false
+        end
+    end
+
+    -- Китайская шляпа
+    for _, hat in ipairs(HatParts) do
+        if active and Config.Visuals.ChineseHat and head then
+            local baseCF = head.CFrame * CFrame.new(0, 0.75, 0)
+            hat.brim.CFrame = baseCF
+            hat.cone1.CFrame = baseCF * CFrame.new(0, 0.24, 0)
+            hat.cone2.CFrame = baseCF * CFrame.new(0, 0.62, 0)
+            hat.tip.CFrame = baseCF * CFrame.new(0, 0.96, 0)
+        else
+            hat.brim.CFrame = CFrame.new(0, -500, 0)
+            hat.cone1.CFrame = CFrame.new(0, -500, 0)
+            hat.cone2.CFrame = CFrame.new(0, -500, 0)
+            hat.tip.CFrame = CFrame.new(0, -500, 0)
+        end
+    end
+
+    -- Модель игрока "Бубка боб тунг тунг сахур"
+    local bounce = math.abs(math.sin(now * 9)) * 0.65
+    local sway = math.sin(now * 4.5) * 0.25
+    for _, s in ipairs(SahurParts) do
+        if active and Config.Visuals.BubkaBobSahur then
+            local baseCF = root.CFrame * CFrame.new(-3.2, -0.2 + bounce, 1.4) * CFrame.Angles(0, sway, 0)
+            s.body.CFrame = baseCF
+            s.band1.CFrame = baseCF * CFrame.new(0, 0.9, 0)
+            s.band2.CFrame = baseCF * CFrame.new(0, -0.8, 0)
+            s.eyeL.CFrame = baseCF * CFrame.new(-0.55, 0.45, -1.52)
+            s.pupilL.CFrame = baseCF * CFrame.new(-0.55, 0.45, -1.62)
+            s.eyeR.CFrame = baseCF * CFrame.new(0.55, 0.45, -1.52)
+            s.pupilR.CFrame = baseCF * CFrame.new(0.55, 0.45, -1.62)
+            s.hat.CFrame = baseCF * CFrame.new(0, 2.35, 0)
+
+            local armSwing = math.sin(now * 10) * 0.65
+            s.armL.CFrame = baseCF * CFrame.new(-1.85, 0.2, 0) * CFrame.Angles(armSwing, 0, math.rad(25))
+            s.armR.CFrame = baseCF * CFrame.new(1.85, 0.2, 0) * CFrame.Angles(-armSwing, 0, math.rad(-25))
+        else
+            s.body.CFrame = CFrame.new(0, -500, 0)
+            s.band1.CFrame = CFrame.new(0, -500, 0)
+            s.band2.CFrame = CFrame.new(0, -500, 0)
+            s.eyeL.CFrame = CFrame.new(0, -500, 0)
+            s.pupilL.CFrame = CFrame.new(0, -500, 0)
+            s.eyeR.CFrame = CFrame.new(0, -500, 0)
+            s.pupilR.CFrame = CFrame.new(0, -500, 0)
+            s.hat.CFrame = CFrame.new(0, -500, 0)
+            s.armL.CFrame = CFrame.new(0, -500, 0)
+            s.armR.CFrame = CFrame.new(0, -500, 0)
+        end
+    end
+end
+
+-- ==========================================
+-- ОПРЕДЕЛЕНИЕ РОЛЕЙ И ПОИСК ОРУЖИЯ В MM2
+-- ==========================================
+local function GetPlayerRole(plr)
+    if not plr or plr == LocalPlayer then
+        return "None", Color3.fromRGB(200, 200, 200)
+    end
+    local backpack = plr:FindFirstChildOfClass("Backpack")
+    local char = plr.Character
+
+    local function hasTool(container, names)
+        if not container then return false end
+        for _, item in ipairs(container:GetChildren()) do
+            if item:IsA("Tool") then
+                for _, n in ipairs(names) do
+                    if string.find(string.lower(item.Name), n) then
+                        return true
+                    end
+                end
+            end
+        end
+        return false
+    end
+
+    if hasTool(backpack, {"knife"}) or hasTool(char, {"knife"}) then
+        return "Убийца", Color3.fromRGB(255, 55, 55)
+    elseif hasTool(backpack, {"gun", "revolver"}) or hasTool(char, {"gun", "revolver"}) then
+        return "Шериф", Color3.fromRGB(60, 145, 255)
+    end
+
+    return "Невиновен", Color3.fromRGB(70, 235, 120)
+end
+
+local function FindMurderer()
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and GetPlayerRole(plr) == "Убийца" then
+            return plr
+        end
+    end
+    return nil
+end
+
+local function FindSheriffOrMurderer()
+    local murderer = nil
+    local sheriff = nil
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer then
+            local role = GetPlayerRole(plr)
+            if role == "Убийца" and not murderer then
+                murderer = plr
+            elseif role == "Шериф" and not sheriff then
+                sheriff = plr
+            end
+        end
+    end
+    return murderer or sheriff
+end
+
+local function LocalHasGun()
+    local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
+    local char = LocalPlayer.Character
+    for _, container in ipairs({backpack, char}) do
+        if container then
+            for _, item in ipairs(container:GetChildren()) do
+                if item:IsA("Tool") and (string.find(string.lower(item.Name), "gun") or string.find(string.lower(item.Name), "revolver")) then
+                    return item
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function LocalHasKnife()
+    local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
+    local char = LocalPlayer.Character
+    for _, container in ipairs({backpack, char}) do
+        if container then
+            for _, item in ipairs(container:GetChildren()) do
+                if item:IsA("Tool") and string.find(string.lower(item.Name), "knife") then
+                    return item
+                end
+            end
+        end
+    end
+    return nil
+end
+
+-- ==========================================
+-- УБИТЬ ВСЕХ (ТОЛЬКО ЕСЛИ УБИЙЦА)
+-- ==========================================
+local function KillAllPlayers()
+    if GetPlayerRole(LocalPlayer) ~= "Убийца" then
+        ShowNotification("ты не убийца")
+        return
+    end
+
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    local knife = LocalHasKnife()
+
+    if not char or not hum or not root or not knife then
+        ShowNotification("ты не убийца")
+        return
+    end
+
+    if knife.Parent ~= char then
+        hum:EquipTool(knife)
+        task.wait(0.08)
+    end
+
+    local savedCFrame = root.CFrame
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and plr.Character then
+            local targetRoot = plr.Character:FindFirstChild("HumanoidRootPart")
+            local targetHum = plr.Character:FindFirstChildOfClass("Humanoid")
+            if targetRoot and targetHum and targetHum.Health > 0 then
+                root.CFrame = targetRoot.CFrame * CFrame.new(0, 0, 1.5)
+                pcall(function()
+                    knife:Activate()
+                end)
+                task.wait(0.14)
+            end
+        end
+    end
+
+    if root and root.Parent then
+        root.CFrame = savedCFrame
+    end
+    ShowNotification("Атака по всем игрокам выполнена")
+end
+
+-- ==========================================
+-- ФЛИНГ ИГРОКОВ И ФЛИНГ ШЕРИФА ИЛИ УБИЙЦЫ
+-- ==========================================
+local function FlingTargetCharacter(root, targetChar)
+    if not root or not targetChar then return end
+    local tRoot = targetChar:FindFirstChild("HumanoidRootPart")
+    local tHum = targetChar:FindFirstChildOfClass("Humanoid")
+    if tRoot and tHum and tHum.Health > 0 then
+        root.CFrame = tRoot.CFrame
+        root.AssemblyAngularVelocity = Vector3.new(0, 9999, 0)
+        root.AssemblyLinearVelocity = (tRoot.Position - root.Position).Unit * 280 + Vector3.new(0, 190, 0)
+        task.wait(0.08)
+    end
+end
+
+task.spawn(function()
+    while true do
+        task.wait(0.04)
+        if Config.Unlocked and (Config.FlingPlayers or Config.FlingRoleTarget) then
+            local char = LocalPlayer.Character
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+            if root and hum and hum.Health > 0 then
+                for _, part in ipairs(char:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+
+                root.AssemblyAngularVelocity = Vector3.new(0, 9999, 0)
+                root.AssemblyLinearVelocity = Vector3.new(math.random(-220, 220), 160, math.random(-220, 220))
+
+                if Config.FlingRoleTarget then
+                    local roleTarget = FindSheriffOrMurderer()
+                    if roleTarget and roleTarget.Character then
+                        FlingTargetCharacter(root, roleTarget.Character)
+                    end
+                elseif Config.FlingPlayers then
+                    for _, plr in ipairs(Players:GetPlayers()) do
+                        if plr ~= LocalPlayer and plr.Character and Config.FlingPlayers then
+                            FlingTargetCharacter(root, plr.Character)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- ==========================================
+-- АНТИ-ФЛИНГ, БАНИХОП (10.0), СКОРОСТЬ И NOCLIP
+-- ==========================================
+local wasNoclipping = false
+local lastBhopTime = 0
+
+local function ApplyMovementPhysics()
+    local char = LocalPlayer.Character
+    if not char then return end
+
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    local root = char:FindFirstChild("HumanoidRootPart")
+
+    if hum and Config.Movement.WalkSpeedEnabled then
+        hum.WalkSpeed = math.clamp(Config.Movement.WalkSpeed, 0, 40)
+    end
+
+    if Config.Movement.BhopEnabled and hum and root and hum.Health > 0 then
+        local moving = hum.MoveDirection.Magnitude > 0.05
+        if moving and hum.FloorMaterial ~= Enum.Material.Air and (tick() - lastBhopTime) > 0.16 then
+            lastBhopTime = tick()
+            hum.Jump = true
+            local bhopPower = Config.Movement.BhopPower or 10.0
+            root.AssemblyLinearVelocity = Vector3.new(
+                root.AssemblyLinearVelocity.X,
+                math.max(root.AssemblyLinearVelocity.Y, bhopPower * 5),
+                root.AssemblyLinearVelocity.Z
+            )
+        end
+    end
+
+    if Config.AntiFling and not Config.FlingPlayers and not Config.FlingRoleTarget and root then
+        if root.AssemblyAngularVelocity.Magnitude > 60 then
+            root.AssemblyAngularVelocity = Vector3.zero
+        end
+        if root.AssemblyLinearVelocity.Magnitude > 140 then
+            root.AssemblyLinearVelocity = Vector3.zero
+        end
+    end
+
+    if Config.Movement.Noclip then
+        wasNoclipping = true
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    elseif wasNoclipping then
+        wasNoclipping = false
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
+                part.CanCollide = true
+            end
+        end
+    end
+end
+
+RunService.Stepped:Connect(ApplyMovementPhysics)
+
+-- ==========================================
+-- ESP (BOX NORMAL / CORNER / OFF, NAME, HEALTH, CHAMS)
+-- ==========================================
+local ESPObjects = {}
+
+local function CreateESP(plr)
+    if plr == LocalPlayer or ESPObjects[plr] then return end
+
+    local lines = {}
+    for i = 1, 8 do
+        local line = Drawing.new("Line")
+        line.Visible = false
+        line.Thickness = 2
+        line.Transparency = 1
+        lines[i] = line
+    end
+
+    local nameText = Drawing.new("Text")
+    nameText.Visible = false
+    nameText.Center = true
+    nameText.Outline = true
+    nameText.Size = 14
+    nameText.Font = 2
+
+    local healthText = Drawing.new("Text")
+    healthText.Visible = false
+    healthText.Center = true
+    healthText.Outline = true
+    healthText.Size = 13
+    healthText.Font = 2
+
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "ChristmasChams"
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    highlight.FillTransparency = 0.5
+    highlight.OutlineTransparency = 0
+    highlight.Enabled = false
+
+    ESPObjects[plr] = {
+        BoxLines = lines,
+        NameText = nameText,
+        HealthText = healthText,
+        Highlight = highlight
+    }
+end
+
+local function HideBoxLines(data)
+    for _, l in ipairs(data.BoxLines) do
+        l.Visible = false
+    end
+end
+
+local function HideESP(data)
+    if not data then return end
+    HideBoxLines(data)
+    data.NameText.Visible = false
+    data.HealthText.Visible = false
+    if data.Highlight then
+        data.Highlight.Enabled = false
+        data.Highlight.Parent = nil
+    end
+end
+
+local function RemoveESP(plr)
+    local data = ESPObjects[plr]
+    if not data then return end
+    for _, l in ipairs(data.BoxLines) do
+        pcall(function() l:Remove() end)
+    end
+    pcall(function() data.NameText:Remove() end)
+    pcall(function() data.HealthText:Remove() end)
+    if data.Highlight then
+        pcall(function() data.Highlight:Destroy() end)
+    end
+    ESPObjects[plr] = nil
+end
+
+for _, plr in ipairs(Players:GetPlayers()) do
+    CreateESP(plr)
+end
+Players.PlayerAdded:Connect(CreateESP)
+Players.PlayerRemoving:Connect(RemoveESP)
+
+local function GetCharacterScreenBounds(char)
+    local cf, size = char:GetBoundingBox()
+    local hx, hy, hz = size.X * 0.5, size.Y * 0.5, size.Z * 0.5
+
+    local corners = {
+        cf * Vector3.new(-hx, -hy, -hz),
+        cf * Vector3.new(-hx, -hy,  hz),
+        cf * Vector3.new(-hx,  hy, -hz),
+        cf * Vector3.new(-hx,  hy,  hz),
+        cf * Vector3.new( hx, -hy, -hz),
+        cf * Vector3.new( hx, -hy,  hz),
+        cf * Vector3.new( hx,  hy, -hz),
+        cf * Vector3.new( hx,  hy,  hz),
+    }
+
+    local minX, minY = math.huge, math.huge
+    local maxX, maxY = -math.huge, -math.huge
+    local anyOnScreen = false
+
+    for _, worldPos in ipairs(corners) do
+        local screenPos, onScreen = Camera:WorldToViewportPoint(worldPos)
+        if screenPos.Z > 0 then
+            if onScreen then
+                anyOnScreen = true
+            end
+            if screenPos.X < minX then minX = screenPos.X end
+            if screenPos.X > maxX then maxX = screenPos.X end
+            if screenPos.Y < minY then minY = screenPos.Y end
+            if screenPos.Y > maxY then maxY = screenPos.Y end
+        end
+    end
+
+    if not anyOnScreen or minX >= maxX or minY >= maxY then
+        return nil
+    end
+
+    return minX, minY, maxX, maxY
+end
+
+local function DrawBox(data, mode, left, top, right, bottom, color)
+    HideBoxLines(data)
+    if mode == "Off" then return end
+
+    for _, l in ipairs(data.BoxLines) do
+        l.Color = color
+    end
+
+    if mode == "Normal" then
+        local l1, l2, l3, l4 = data.BoxLines[1], data.BoxLines[2], data.BoxLines[3], data.BoxLines[4]
+        l1.From = Vector2.new(left, top);     l1.To = Vector2.new(right, top);    l1.Visible = true
+        l2.From = Vector2.new(right, top);    l2.To = Vector2.new(right, bottom); l2.Visible = true
+        l3.From = Vector2.new(right, bottom); l3.To = Vector2.new(left, bottom);  l3.Visible = true
+        l4.From = Vector2.new(left, bottom);  l4.To = Vector2.new(left, top);     l4.Visible = true
+    elseif mode == "Corner" then
+        local w = right - left
+        local h = bottom - top
+        local cw = math.clamp(w * 0.25, 4, 24)
+        local ch = math.clamp(h * 0.22, 4, 24)
+
+        local segments = {
+            {Vector2.new(left, top),     Vector2.new(left + cw, top)},
+            {Vector2.new(left, top),     Vector2.new(left, top + ch)},
+            {Vector2.new(right, top),    Vector2.new(right - cw, top)},
+            {Vector2.new(right, top),    Vector2.new(right, top + ch)},
+            {Vector2.new(left, bottom),  Vector2.new(left + cw, bottom)},
+            {Vector2.new(left, bottom),  Vector2.new(left, bottom - ch)},
+            {Vector2.new(right, bottom), Vector2.new(right - cw, bottom)},
+            {Vector2.new(right, bottom), Vector2.new(right, bottom - ch)},
+        }
+
+        for i = 1, 8 do
+            data.BoxLines[i].From = segments[i][1]
+            data.BoxLines[i].To = segments[i][2]
+            data.BoxLines[i].Visible = true
+        end
+    end
+end
+
+-- ==========================================
+-- АИМБОТ + АВТОСТРЕЛЬБА ПО УБИЙЦЕ ПРИ НЕВИННОСТИ
+-- ==========================================
+local lastShotTime = 0
+
+local function RunAimbotAndAutoShoot()
+    if not Config.Unlocked then return end
+    if not Config.Aimbot.Enabled and not Config.Aimbot.AutoShoot then return end
+
+    local myRole = GetPlayerRole(LocalPlayer)
+    local murderer = FindMurderer()
+    if not murderer or not murderer.Character then return end
+
+    local targetPart = murderer.Character:FindFirstChild("Head") or murderer.Character:FindFirstChild("HumanoidRootPart")
+    local hum = murderer.Character:FindFirstChildOfClass("Humanoid")
+    if not targetPart or not hum or hum.Health <= 0 then return end
+
+    local _, onScreen = Camera:WorldToViewportPoint(targetPart.Position)
+    if not onScreen then return end
+
+    if Config.Aimbot.Enabled then
+        local targetCFrame = CFrame.new(Camera.CFrame.Position, targetPart.Position)
+        if Config.Aimbot.Smoothness <= 0 then
+            Camera.CFrame = targetCFrame
+        else
+            local alpha = math.clamp(1 / (Config.Aimbot.Smoothness + 1), 0.05, 1)
+            Camera.CFrame = Camera.CFrame:Lerp(targetCFrame, alpha)
+        end
+    end
+
+    if Config.Aimbot.AutoShoot and myRole == "Невиновен" then
+        local gun = LocalHasGun()
+        if gun and tick() - lastShotTime > 0.25 then
+            if gun.Parent ~= LocalPlayer.Character and LocalPlayer.Character then
+                local charHum = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+                if charHum then
+                    charHum:EquipTool(gun)
+                end
+            end
+
+            local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if root then
+                root.CFrame = CFrame.lookAt(root.Position, Vector3.new(targetPart.Position.X, root.Position.Y, targetPart.Position.Z))
+            end
+
+            pcall(function()
+                gun:Activate()
+            end)
+            lastShotTime = tick()
+        end
+    end
+end
+
+-- ==========================================
+-- АВТОПОДБОР ОРУЖИЯ (ДИСТАНЦИЯ 2000)
+-- ==========================================
+local function RunAutoPickupGun()
+    if not Config.Unlocked or not Config.AutoPickupGun then return end
+    local char = LocalPlayer.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("BasePart") then
+            local lname = string.lower(obj.Name)
+            if lname == "gun" or lname == "gundrop" or string.find(lname, "gun") or string.find(lname, "revolver") then
+                if (root.Position - obj.Position).Magnitude <= Config.GunPickupRange then
+                    local oldCFrame = root.CFrame
+                    root.CFrame = obj.CFrame + Vector3.new(0, 1.5, 0)
+                    task.wait(0.05)
+                    if root and root.Parent then
+                        root.CFrame = oldCFrame
+                    end
+                    break
+                end
+            end
+        end
+    end
+end
+
+-- ==========================================
+-- АВТОФАРМ: ПОЛЁТ ДО МОНЕТ (СКОРОСТЬ 25)
+-- ==========================================
+local function FindNearestCoin(fromPos)
+    local bestCoin = nil
+    local bestDist = math.huge
+
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("BasePart") then
+            local lname = string.lower(obj.Name)
+            if (string.find(lname, "coin") or string.find(lname, "token") or string.find(lname, "candy")) and obj.Transparency < 1 then
+                local d = (fromPos - obj.Position).Magnitude
+                if d < bestDist then
+                    bestDist = d
+                    bestCoin = obj
+                end
+            end
+        end
+    end
+
+    return bestCoin
+end
+
+task.spawn(function()
+    while true do
+        task.wait(0.05)
+        if Config.Unlocked and Config.AutoFarm.Enabled then
+            local char = LocalPlayer.Character
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+            if root and hum and hum.Health > 0 then
+                local coin = FindNearestCoin(root.Position)
+                if coin and coin.Parent then
+                    local speed = Config.AutoFarm.Speed or 25
+                    while Config.Unlocked and Config.AutoFarm.Enabled and coin and coin.Parent and coin.Transparency < 1 do
+                        char = LocalPlayer.Character
+                        root = char and char:FindFirstChild("HumanoidRootPart")
+                        if not root then break end
+
+                        local delta = coin.Position - root.Position
+                        local dist = delta.Magnitude
+                        if dist < 2.2 then
+                            root.CFrame = CFrame.new(coin.Position)
+                            break
+                        end
+
+                        local step = math.min(dist, speed * 0.05)
+                        local nextPos = root.Position + delta.Unit * step
+                        root.AssemblyLinearVelocity = Vector3.zero
+                        root.CFrame = CFrame.new(nextPos, coin.Position)
+                        task.wait(0.03)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- ==========================================
+-- WATERMARK (@scriptflex)
+-- ==========================================
+local WatermarkBtn = Instance.new("TextButton")
+WatermarkBtn.Name = "WatermarkButton"
+WatermarkBtn.Size = UDim2.new(0, 540, 0, 42)
+WatermarkBtn.Position = UDim2.new(0, 14, 0, 14)
+WatermarkBtn.BackgroundColor3 = Theme.Bg
+WatermarkBtn.BackgroundTransparency = 0.08
+WatermarkBtn.Text = ""
+WatermarkBtn.AutoButtonColor = true
+WatermarkBtn.Visible = Config.UI.WatermarkEnabled
+WatermarkBtn.Parent = ScreenGui
+AddCorner(WatermarkBtn, 10)
+local WatermarkStroke = AddStroke(WatermarkBtn, Theme.AccentGold, 1.5)
+
+local ScriptIcon = Instance.new("ImageLabel")
+ScriptIcon.Size = UDim2.new(0, 32, 0, 32)
+ScriptIcon.Position = UDim2.new(0, 5, 0.5, -16)
+ScriptIcon.BackgroundColor3 = Theme.Panel
+ScriptIcon.Image = SCRIPT_AVATAR
+ScriptIcon.Parent = WatermarkBtn
+AddCorner(ScriptIcon, 8)
+local IconStroke = AddStroke(ScriptIcon, Theme.AccentRed, 1.2)
+
+local WatermarkLabel = Instance.new("TextLabel")
+WatermarkLabel.Size = UDim2.new(1, -48, 1, 0)
+WatermarkLabel.Position = UDim2.new(0, 44, 0, 0)
+WatermarkLabel.BackgroundTransparency = 1
+WatermarkLabel.TextColor3 = Theme.SnowWhite
+WatermarkLabel.Font = Enum.Font.GothamBold
+WatermarkLabel.TextSize = 12
+WatermarkLabel.TextXAlignment = Enum.TextXAlignment.Left
+WatermarkLabel.Text = "❄ " .. LocalPlayer.Name .. " | FPS: 60 | Ping: 0ms | автор:@scriptflex"
+WatermarkLabel.Parent = WatermarkBtn
+
+-- ==========================================
+-- КЛЮЧ-СИСТЕМА (30 КЛЮЧЕЙ, 3 КНОПКИ)
+-- ==========================================
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Name = "ChristmasKeySystem"
+KeyFrame.Size = UDim2.new(0, 430, 0, 225)
+KeyFrame.Position = UDim2.new(0.5, -215, 0.5, -112)
+KeyFrame.BackgroundColor3 = Theme.Bg
+KeyFrame.BackgroundTransparency = 0.04
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+KeyFrame.ZIndex = 20
+KeyFrame.Parent = ScreenGui
+AddCorner(KeyFrame, 12)
+local KeyStroke = AddStroke(KeyFrame, Theme.AccentGold, 1.8)
+
+local KeyTitle = Instance.new("TextLabel")
+KeyTitle.Size = UDim2.new(1, -20, 0, 38)
+KeyTitle.Position = UDim2.new(0, 10, 0, 6)
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.TextColor3 = Theme.AccentGold
+KeyTitle.Font = Enum.Font.GothamBold
+KeyTitle.TextSize = 15
+KeyTitle.Text = "🎄 КЛЮЧ-СИСТЕМА (30 КЛЮЧЕЙ) • @scriptflex"
+KeyTitle.ZIndex = 21
+KeyTitle.Parent = KeyFrame
+
+local KeyBox = Instance.new("TextBox")
+KeyBox.Size = UDim2.new(1, -28, 0, 38)
+KeyBox.Position = UDim2.new(0, 14, 0, 52)
+KeyBox.BackgroundColor3 = Theme.Panel
+KeyBox.TextColor3 = Theme.SnowWhite
+KeyBox.PlaceholderColor3 = Color3.fromRGB(165, 150, 160)
+KeyBox.PlaceholderText = "Введите ключ от скрипта..."
+KeyBox.Text = ""
+KeyBox.ClearTextOnFocus = false
+KeyBox.Font = Enum.Font.GothamSemibold
+KeyBox.TextSize = 13
+KeyBox.ZIndex = 21
+KeyBox.Parent = KeyFrame
+AddCorner(KeyBox, 8)
+local KeyBoxStroke = AddStroke(KeyBox, Theme.AccentRed, 1.3)
+
+local KeyStatus = Instance.new("TextLabel")
+KeyStatus.Size = UDim2.new(1, -28, 0, 24)
+KeyStatus.Position = UDim2.new(0, 14, 0, 96)
+KeyStatus.BackgroundTransparency = 1
+KeyStatus.TextColor3 = Theme.SnowWhite
+KeyStatus.Font = Enum.Font.Gotham
+KeyStatus.TextSize = 12
+KeyStatus.Text = "Нажмите «Получить ключ» или введите один из 30 ключей"
+KeyStatus.ZIndex = 21
+KeyStatus.Parent = KeyFrame
+
+local KeyBtnRow = Instance.new("Frame")
+KeyBtnRow.Size = UDim2.new(1, -28, 0, 42)
+KeyBtnRow.Position = UDim2.new(0, 14, 0, 134)
+KeyBtnRow.BackgroundTransparency = 1
+KeyBtnRow.ZIndex = 21
+KeyBtnRow.Parent = KeyFrame
+
+local KeyRowLayout = Instance.new("UIListLayout")
+KeyRowLayout.FillDirection = Enum.FillDirection.Horizontal
+KeyRowLayout.Padding = UDim.new(0, 8)
+KeyRowLayout.SortOrder = Enum.SortOrder.LayoutOrder
+KeyRowLayout.Parent = KeyBtnRow
+
+local function MakeKeyActionBtn(label, strokeColor, textColor)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.333, -6, 1, 0)
+    b.BackgroundColor3 = Theme.Panel
+    b.TextColor3 = textColor or Theme.SnowWhite
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 12
+    b.Text = label
+    b.ZIndex = 22
+    b.Parent = KeyBtnRow
+    AddCorner(b, 8)
+    AddStroke(b, strokeColor, 1.3)
+    return b
+end
+
+local BtnGetKey = MakeKeyActionBtn("Получить ключ", Theme.AccentGold, Theme.AccentGold)
+local BtnActivateKey = MakeKeyActionBtn("Активировать", Theme.AccentRed, Theme.SnowWhite)
+local BtnCopyKey = MakeKeyActionBtn("Скопировать ключ", Theme.AccentGold, Theme.SnowWhite)
+
+local issuedKey = KeyList[1]
+
+local function CopyToClipboard(txt)
+    if typeof(setclipboard) == "function" then
+        pcall(setclipboard, txt)
+        return true
+    end
+    return false
+end
+
+BtnGetKey.MouseButton1Click:Connect(function()
+    issuedKey = KeyList[math.random(1, #KeyList)]
+    KeyBox.Text = issuedKey
+    local copied = CopyToClipboard(issuedKey)
+    KeyStatus.TextColor3 = Theme.AccentGold
+    KeyStatus.Text = copied and "Ключ выдан и скопирован в буфер!" or ("Ваш ключ: " .. issuedKey)
+    ShowNotification(copied and "Ключ скопирован в буфер обмена" or "Ключ подставлен в поле")
+end)
+
+BtnCopyKey.MouseButton1Click:Connect(function()
+    local targetKey = (KeyBox.Text ~= "" and KeyBox.Text) or issuedKey
+    local copied = CopyToClipboard(targetKey)
+    KeyStatus.TextColor3 = Theme.AccentGold
+    KeyStatus.Text = copied and "Ключ скопирован!" or ("Ключ: " .. targetKey)
+    ShowNotification(copied and "Ключ скопирован" or "Буфер обмена недоступен в экзекуторе")
+end)
+
+-- ==========================================
+-- ГЛАВНОЕ МЕНЮ С ВКЛАДКАМИ И НАСТРОЙКАМИ
+-- ==========================================
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "ChristmasMenu"
+MainFrame.Size = MenuSizes[Config.UI.SizeName]
+MainFrame.Position = UDim2.new(0, 14, 0, 64)
+MainFrame.BackgroundColor3 = Theme.Bg
+MainFrame.BackgroundTransparency = 0.05
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+AddCorner(MainFrame, 12)
+local MainStroke = AddStroke(MainFrame, Theme.AccentRed, 1.8)
+
+BtnActivateKey.MouseButton1Click:Connect(function()
+    local inputKey = string.gsub(KeyBox.Text, "^%s*(.-)%s*$", "%1")
+    if ValidKeys[inputKey] then
+        Config.Unlocked = true
+        Config.UI.Open = true
+        KeyFrame.Visible = false
+        MainFrame.Visible = true
+        ApplySkyAndFog()
+        ShowNotification("Ключ активирован! Добро пожаловать")
+    else
+        KeyStatus.TextColor3 = Color3.fromRGB(255, 85, 85)
+        KeyStatus.Text = "Неверный ключ! Нажмите «Получить ключ»"
+        ShowNotification("Неверный ключ")
+    end
+end)
+
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 42)
+Header.BackgroundColor3 = Theme.Panel
+Header.ZIndex = 2
+Header.Parent = MainFrame
+AddCorner(Header, 12)
+
+local TitleLbl = Instance.new("TextLabel")
+TitleLbl.Size = UDim2.new(1, -20, 1, 0)
+TitleLbl.Position = UDim2.new(0, 14, 0, 0)
+TitleLbl.BackgroundTransparency = 1
+TitleLbl.TextColor3 = Theme.AccentGold
+TitleLbl.Font = Enum.Font.GothamBold
+TitleLbl.TextSize = 15
+TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
+TitleLbl.ZIndex = 3
+TitleLbl.Text = "🎄 MM2 CHRISTMAS EDITION • автор:@scriptflex"
+TitleLbl.Parent = Header
+
+local TabBar = Instance.new("Frame")
+TabBar.Size = UDim2.new(1, -20, 0, 34)
+TabBar.Position = UDim2.new(0, 10, 0, 48)
+TabBar.BackgroundTransparency = 1
+TabBar.ZIndex = 3
+TabBar.Parent = MainFrame
+
+local TabLayout = Instance.new("UIListLayout")
+TabLayout.FillDirection = Enum.FillDirection.Horizontal
+TabLayout.Padding = UDim.new(0, 5)
+TabLayout.SortOrder = Enum.SortOrder.LayoutOrder
+TabLayout.Parent = TabBar
+
+local Tabs = {}
+local TabPages = {}
+local TabNames = {"ESP", "Бой", "Движение", "Фарм", "Визуалы", "Настройки"}
+
+local function CreateTabPage(tabName)
+    local page = Instance.new("ScrollingFrame")
+    page.Name = "Page_" .. tabName
+    page.Size = UDim2.new(1, -20, 1, -94)
+    page.Position = UDim2.new(0, 10, 0, 88)
+    page.BackgroundTransparency = 1
+    page.ScrollBarThickness = 4
+    page.ScrollBarImageColor3 = Theme.AccentGold
+    page.CanvasSize = UDim2.new(0, 0, 0, 540)
+    page.Visible = (tabName == Config.UI.ActiveTab)
+    page.ZIndex = 3
+    page.Parent = MainFrame
+
+    local layout = Instance.new("UIListLayout")
+    layout.Padding = UDim.new(0, 8)
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Parent = page
+
+    TabPages[tabName] = page
+    return page
+end
+
+local function SelectTab(tabName)
+    Config.UI.ActiveTab = tabName
+    for name, page in pairs(TabPages) do
+        page.Visible = (name == tabName)
+    end
+    for name, btn in pairs(Tabs) do
+        local active = (name == tabName)
+        btn.BackgroundColor3 = active and Theme.AccentRed or Theme.Panel
+        btn.TextColor3 = active and Theme.AccentGold or Theme.SnowWhite
+    end
+end
+
+for _, name in ipairs(TabNames) do
+    CreateTabPage(name)
+    local tBtn = Instance.new("TextButton")
+    tBtn.Size = UDim2.new(1 / #TabNames, -5, 1, 0)
+    tBtn.BackgroundColor3 = (name == Config.UI.ActiveTab) and Theme.AccentRed or Theme.Panel
+    tBtn.TextColor3 = (name == Config.UI.ActiveTab) and Theme.AccentGold or Theme.SnowWhite
+    tBtn.Font = Enum.Font.GothamBold
+    tBtn.TextSize = 11
+    tBtn.Text = name
+    tBtn.ZIndex = 4
+    tBtn.Parent = TabBar
+    AddCorner(tBtn, 8)
+    AddStroke(tBtn, Theme.AccentGold, 1)
+
+    tBtn.MouseButton1Click:Connect(function()
+        SelectTab(name)
+    end)
+    Tabs[name] = tBtn
+end
+
+-- Снежинки внутри меню
+task.spawn(function()
+    while ScreenGui.Parent do
+        if MainFrame.Visible then
+            local flake = Instance.new("TextLabel")
+            flake.Size = UDim2.new(0, 16, 0, 16)
+            flake.Position = UDim2.new(math.random(2, 95) / 100, 0, 0, 40)
+            flake.BackgroundTransparency = 1
+            flake.Text = "❄"
+            flake.TextColor3 = Theme.SnowWhite
+            flake.TextTransparency = math.random(25, 70) / 100
+            flake.TextSize = math.random(11, 16)
+            flake.ZIndex = 1
+            flake.Parent = MainFrame
+
+            local tween = TweenService:Create(
+                flake,
+                TweenInfo.new(math.random(25, 45) / 10, Enum.EasingStyle.Linear),
+                {Position = UDim2.new(flake.Position.X.Scale + (math.random(-6, 6) / 100), 0, 1, -10), TextTransparency = 1}
+            )
+            tween:Play()
+            tween.Completed:Connect(function()
+                flake:Destroy()
+            end)
+        end
+        task.wait(0.28)
+    end
+end)
+
+local function CreateButton(parent, text, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -6, 0, 34)
+    btn.BackgroundColor3 = Theme.Panel
+    btn.TextColor3 = Theme.AccentGold
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 13
+    btn.Text = text
+    btn.ZIndex = 5
+    btn.Parent = parent
+    AddCorner(btn, 8)
+    AddStroke(btn, Theme.AccentGold, 1.2)
+
+    btn.MouseButton1Click:Connect(callback)
+    return btn
+end
+
+local function CreateToggle(parent, text, default, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -6, 0, 34)
+    btn.BackgroundColor3 = Theme.Panel
+    btn.TextColor3 = Theme.SnowWhite
+    btn.Font = Enum.Font.GothamSemibold
+    btn.TextSize = 13
+    btn.ZIndex = 5
+    btn.Parent = parent
+    AddCorner(btn, 8)
+    AddStroke(btn, default and Theme.AccentGold or Theme.AccentRed, 1.1)
+
+    local state = default
+    local function refresh()
+        btn.Text = string.format("%s : %s", text, state and "ВКЛ 🎄" or "ВЫКЛ")
+        btn.TextColor3 = state and Theme.AccentGold or Theme.SnowWhite
+    end
+    refresh()
+
+    btn.MouseButton1Click:Connect(function()
+        state = not state
+        refresh()
+        callback(state)
+    end)
+    return btn
+end
+
+local function CreateSelector(parent, text, options, defaultIndex, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -6, 0, 34)
+    btn.BackgroundColor3 = Theme.Panel
+    btn.TextColor3 = Theme.AccentGold
+    btn.Font = Enum.Font.GothamSemibold
+    btn.TextSize = 13
+    btn.ZIndex = 5
+    btn.Parent = parent
+    AddCorner(btn, 8)
+    AddStroke(btn, Theme.AccentGold, 1.1)
+
+    local idx = defaultIndex or 1
+    local function refresh()
+        btn.Text = string.format("%s : < %s >", text, options[idx])
+    end
+    refresh()
+
+    btn.MouseButton1Click:Connect(function()
+        idx = (idx % #options) + 1
+        refresh()
+        callback(options[idx])
+    end)
+    return btn
+end
+
+local function CreateSlider(parent, text, minVal, maxVal, defaultVal, callback)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1, -6, 0, 44)
+    frame.BackgroundColor3 = Theme.Panel
+    frame.ZIndex = 5
+    frame.Parent = parent
+    AddCorner(frame, 8)
+    AddStroke(frame, Theme.AccentRed, 1.1)
+
+    local lbl = Instance.new("TextLabel")
+    lbl.Size = UDim2.new(1, -16, 0, 20)
+    lbl.Position = UDim2.new(0, 8, 0, 2)
+    lbl.BackgroundTransparency = 1
+    lbl.TextColor3 = Theme.SnowWhite
+    lbl.Font = Enum.Font.GothamSemibold
+    lbl.TextSize = 12
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    lbl.ZIndex = 6
+    lbl.Parent = frame
+
+    local barBg = Instance.new("Frame")
+    barBg.Size = UDim2.new(1, -16, 0, 8)
+    barBg.Position = UDim2.new(0, 8, 0, 27)
+    barBg.BackgroundColor3 = Theme.Bg
+    barBg.ZIndex = 6
+    barBg.Parent = frame
+    AddCorner(barBg, 4)
+
+    local fill = Instance.new("Frame")
+    fill.BackgroundColor3 = Theme.AccentGold
+    fill.ZIndex = 7
+    fill.Parent = barBg
+    AddCorner(fill, 4)
+
+    local val = math.clamp(defaultVal, minVal, maxVal)
+    local dragging = false
+
+    local function setVal(newVal)
+        val = math.floor(math.clamp(newVal, minVal, maxVal) + 0.5)
+        local ratio = (val - minVal) / math.max(1, (maxVal - minVal))
+        fill.Size = UDim2.new(ratio, 0, 1, 0)
+        lbl.Text = string.format("%s: %d", text, val)
+        callback(val)
+    end
+    setVal(val)
+
+    local function updateFromInput(input)
+        local rel = math.clamp((input.Position.X - barBg.AbsolutePosition.X) / math.max(1, barBg.AbsoluteSize.X), 0, 1)
+        setVal(minVal + rel * (maxVal - minVal))
+    end
+
+    barBg.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            updateFromInput(input)
+        end
+    end)
+
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            updateFromInput(input)
+        end
+    end)
+
+    return frame
+end
+
+-- ВКЛАДКА: ESP
+local espPage = TabPages["ESP"]
+CreateToggle(espPage, "ESP (Шериф / Невиновен / Убийца)", Config.ESP.Enabled, function(v)
+    Config.ESP.Enabled = v
+end)
+CreateSelector(espPage, "Вид боксов", {"Угловой", "Обычный", "Выкл"}, 1, function(selected)
+    if selected == "Угловой" then
+        Config.ESP.BoxMode = "Corner"
+    elseif selected == "Обычный" then
+        Config.ESP.BoxMode = "Normal"
+    else
+        Config.ESP.BoxMode = "Off"
+    end
+end)
+CreateToggle(espPage, "ESP Ник + Роль", Config.ESP.Names, function(v)
+    Config.ESP.Names = v
+end)
+CreateToggle(espPage, "ESP Здоровье", Config.ESP.Health, function(v)
+    Config.ESP.Health = v
+end)
+CreateToggle(espPage, "ESP Chams (Подсветка сквозь стены)", Config.ESP.Chams, function(v)
+    Config.ESP.Chams = v
+end)
+
+-- ВКЛАДКА: БОЙ
+local combatPage = TabPages["Бой"]
+CreateToggle(combatPage, "Аимбот по убийце (Плавность: 0)", Config.Aimbot.Enabled, function(v)
+    Config.Aimbot.Enabled = v
+end)
+CreateToggle(combatPage, "Автострельба по убийце (при невиновности)", Config.Aimbot.AutoShoot, function(v)
+    Config.Aimbot.AutoShoot = v
+end)
+CreateButton(combatPage, "⚔ Убить всех (только если Убийца)", function()
+    KillAllPlayers()
+end)
+CreateToggle(combatPage, "🌀 Флинг игроков", Config.FlingPlayers, function(v)
+    Config.FlingPlayers = v
+end)
+CreateToggle(combatPage, "🎯 Флинг шерифа или убийцы", Config.FlingRoleTarget, function(v)
+    Config.FlingRoleTarget = v
+end)
+CreateToggle(combatPage, "🛡 Анти-флинг", Config.AntiFling, function(v)
+    Config.AntiFling = v
+end)
+
+-- ВКЛАДКА: ДВИЖЕНИЕ
+local movePage = TabPages["Движение"]
+CreateToggle(movePage, "Быстрый бег (Вкл/Выкл)", Config.Movement.WalkSpeedEnabled, function(v)
+    Config.Movement.WalkSpeedEnabled = v
+    if not v and LocalPlayer.Character then
+        local hum = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if hum then hum.WalkSpeed = 16 end
+    end
+end)
+CreateSlider(movePage, "Скорость бега (0 - 40)", 0, 40, Config.Movement.WalkSpeed, function(v)
+    Config.Movement.WalkSpeed = v
+end)
+CreateToggle(movePage, "🐇 Банихоп (10.0)", Config.Movement.BhopEnabled, function(v)
+    Config.Movement.BhopEnabled = v
+end)
+CreateToggle(movePage, "Ходить сквозь стены (Noclip)", Config.Movement.Noclip, function(v)
+    Config.Movement.Noclip = v
+end)
+
+-- ВКЛАДКА: ФАРМ
+local farmPage = TabPages["Фарм"]
+CreateToggle(farmPage, "Автоподбор оружия (Дистанция 2000)", Config.AutoPickupGun, function(v)
+    Config.AutoPickupGun = v
+end)
+CreateToggle(farmPage, "Автофарм (Полёт до монет, скорость 25)", Config.AutoFarm.Enabled, function(v)
+    Config.AutoFarm.Enabled = v
+end)
+
+-- ВКЛАДКА: ВИЗУАЛЫ
+local visualsPage = TabPages["Визуалы"]
+CreateSelector(visualsPage, "Цвет визуалов", {"Красный", "Золотой", "Ледяной", "Изумруд", "Фиолетовый"}, 1, function(selected)
+    Config.Visuals.ColorName = selected
+    UpdateVisualColorsAndRig()
+end)
+CreateToggle(visualsPage, "🕊 Крылья (красивая модель)", Config.Visuals.Wings, function(v)
+    Config.Visuals.Wings = v
+end)
+CreateToggle(visualsPage, "✨ Аура (красивая модель)", Config.Visuals.Aura, function(v)
+    Config.Visuals.Aura = v
+end)
+CreateToggle(visualsPage, "🎋 Китайская шляпа", Config.Visuals.ChineseHat, function(v)
+    Config.Visuals.ChineseHat = v
+end)
+CreateToggle(visualsPage, "🥁 Бубка боб тунг тунг сахур (модель)", Config.Visuals.BubkaBobSahur, function(v)
+    Config.Visuals.BubkaBobSahur = v
+end)
+CreateToggle(visualsPage, "🌫 Туман", Config.Visuals.Fog, function(v)
+    Config.Visuals.Fog = v
+    ApplySkyAndFog()
+end)
+CreateSelector(visualsPage, "Небо", {"По умолчанию", "Новогодняя ночь", "Северное сияние", "Рубиновый закат"}, 1, function(selected)
+    Config.Visuals.SkyMode = selected
+    ApplySkyAndFog()
+end)
+
+-- ВКЛАДКА: НАСТРОЙКИ
+local settingsPage = TabPages["Настройки"]
+local function ApplyMenuTheme(themeName)
+    Config.UI.ThemeName = themeName
+    Theme = MenuThemes[themeName]
+
+    MainFrame.BackgroundColor3 = Theme.Bg
+    Header.BackgroundColor3 = Theme.Panel
+    TitleLbl.TextColor3 = Theme.AccentGold
+    MainStroke.Color = Theme.AccentRed
+
+    WatermarkBtn.BackgroundColor3 = Theme.Bg
+    WatermarkLabel.TextColor3 = Theme.SnowWhite
+    WatermarkStroke.Color = Theme.AccentGold
+    IconStroke.Color = Theme.AccentRed
+
+    KeyFrame.BackgroundColor3 = Theme.Bg
+    KeyTitle.TextColor3 = Theme.AccentGold
+    KeyStroke.Color = Theme.AccentGold
+    KeyBox.BackgroundColor3 = Theme.Panel
+    KeyBox.TextColor3 = Theme.SnowWhite
+    KeyBoxStroke.Color = Theme.AccentRed
+
+    SelectTab(Config.UI.ActiveTab)
+    UpdateVisualColorsAndRig()
+end
+
+CreateSelector(settingsPage, "Цвет меню", {"Новогодний рубин", "Ледяной иней", "Золотая полночь"}, 1, function(selected)
+    ApplyMenuTheme(selected)
+end)
+
+CreateSelector(settingsPage, "Размер меню", {"Компактный", "Стандартный", "Большой"}, 2, function(selected)
+    Config.UI.SizeName = selected
+    MainFrame.Size = MenuSizes[selected]
+end)
+
+CreateToggle(settingsPage, "Включить / выключить Watermark", Config.UI.WatermarkEnabled, function(v)
+    Config.UI.WatermarkEnabled = v
+    WatermarkBtn.Visible = v
+end)
+
+-- Открытие / закрытие меню по Watermark
+WatermarkBtn.MouseButton1Click:Connect(function()
+    if not Config.Unlocked then
+        KeyFrame.Visible = not KeyFrame.Visible
+        return
+    end
+    Config.UI.Open = not Config.UI.Open
+    MainFrame.Visible = Config.UI.Open
+end)
+
+-- Обновление FPS, Ping и визуалов в кадре
+local fpsCounter = 0
+local lastFpsTick = tick()
+local currentFps = 60
+
+RunService.RenderStepped:Connect(function()
+    local now = tick()
+    fpsCounter += 1
+    if now - lastFpsTick >= 0.5 then
+        currentFps = math.floor(fpsCounter / (now - lastFpsTick) + 0.5)
+        fpsCounter = 0
+        lastFpsTick = now
+    end
+
+    UpdateCharacterVisuals(now)
+
+    if Config.Unlocked then
+        ApplyMovementPhysics()
+        RunAimbotAndAutoShoot()
+        RunAutoPickupGun()
+    end
+
+    for plr, data in pairs(ESPObjects) do
+        if not Config.Unlocked or not Config.ESP.Enabled or not plr or not plr.Parent then
+            HideESP(data)
+            continue
+        end
+
+        local char = plr.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not char or not hum or hum.Health <= 0 then
+            HideESP(data)
+            continue
+        end
+
+        local role, roleColor = GetPlayerRole(plr)
+
+        if Config.ESP.Chams then
+            data.Highlight.Parent = char
+            data.Highlight.FillColor = roleColor
+            data.Highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+            data.Highlight.Enabled = true
+        else
+            data.Highlight.Enabled = false
+            data.Highlight.Parent = nil
+        end
+
+        local left, top, right, bottom = GetCharacterScreenBounds(char)
+        if not left then
+            HideBoxLines(data)
+            data.NameText.Visible = false
+            data.HealthText.Visible = false
+            continue
+        end
+
+        local centerX = (left + right) * 0.5
+        DrawBox(data, Config.ESP.BoxMode, left, top, right, bottom, roleColor)
+
+        if Config.ESP.Names then
+            data.NameText.Text = string.format("%s [%s]", plr.Name, role)
+            data.NameText.Color = roleColor
+            data.NameText.Position = Vector2.new(centerX, top - 18)
+            data.NameText.Visible = true
+        else
+            data.NameText.Visible = false
+        end
+
+        if Config.ESP.Health then
+            local hp = math.floor(hum.Health)
+            local maxHp = math.max(1, math.floor(hum.MaxHealth))
+            local pct = math.clamp(math.floor((hp / maxHp) * 100), 0, 100)
+            data.HealthText.Text = string.format("HP: %d%% (%d)", pct, hp)
+            data.HealthText.Color = Color3.fromRGB(255, 235, 130)
+            data.HealthText.Position = Vector2.new(centerX, bottom + 4)
+            data.HealthText.Visible = true
+        else
+            data.HealthText.Visible = false
+        end
+    end
+end)
+
+task.spawn(function()
+    while ScreenGui.Parent do
+        local pingMs = 0
+        pcall(function()
+            local pingItem = Stats.Network.ServerStatsItem["Data Ping"]
+            if pingItem then
+                pingMs = math.floor(tonumber(pingItem:GetValue()) or 0)
+            end
+        end)
+        WatermarkLabel.Text = string.format(
+            "❄ %s | FPS: %d | Ping: %dms | автор:@scriptflex",
+            LocalPlayer.Name,
+            currentFps,
+            pingMs
+        )
+        task.wait(0.5)
+    end
+end)
