@@ -1,0 +1,573 @@
+-- NURSULTAN MM2 CLIENT (Key System: Free & Paid Tiers, Black & White UI)
+-- Перетаскивание: зажмите любую колонку или ватермарку (мышь или палец)
+-- Открыть/закрыть меню: быстрый клик по ватермарке или клавиша RightShift
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local Stats = game:GetService("Stats")
+local Workspace = game:GetService("Workspace")
+local SoundService = game:GetService("SoundService")
+local CoreGui = game:GetService("CoreGui")
+
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+
+-- ==========================================
+-- КЛЮЧ-СИСТЕМА (FREE & PAID)
+-- ==========================================
+local FREE_KEY = "a71d9c32-4e8b-4f61-9a25-c3d8e7b10264"
+
+local PAID_KEYS = {
+    ["b82e6a41-9f3c-47d2-8b15-a6e9c04f7231"] = true,
+    ["c34f8b92-1d6a-4e75-9c20-f8a3b61d4527"] = true,
+    ["d51a7e83-2c9b-46f1-a835-7d4e0b92c613"] = true,
+    ["e62b9f14-3a7d-458c-b621-9f04d8a73512"] = true,
+    ["f73c0a25-4b8e-469d-8723-a1c5e9f60438"] = true,
+    ["123e4a56-789b-4cde-8f01-23456789abcd"] = true,
+    ["234f5b67-89ac-4def-9012-3456789abcde"] = true,
+    ["345a6c78-9abd-4ef0-a123-456789abcdef"] = true,
+    ["456b7d89-abce-4012-b345-6789abcdef01"] = true,
+    ["567c8e90-bcdf-4123-c456-789abcdef012"] = true,
+    ["678d9fa1-cde0-4234-d567-89abcdef0123"] = true
+}
+
+local AccessTier = "None" -- "None", "Free", "Paid"
+
+-- Функции, доступные в бесплатной версии:
+-- ESP, Aimbot, Auto Grab Gun, Wings (Крылья), Aura (Аура), Fog (Туман), China Hat (Китайская шляпа)
+local FreeAllowed = {
+    ["Aimbot"] = true,
+    ["Smoothness"] = true,
+    ["Aim Часть: Голова"] = true,
+    ["Aim Часть: Тело"] = true,
+    ["Aim Часть: Ноги"] = true,
+    ["Auto Grab Gun"] = true,
+    ["Gun Dist"] = true,
+    ["ESP Chams & Nick"] = true,
+    ["3D Wings (Крылья)"] = true,
+    ["China Hat (Шляпа)"] = true,
+    ["Player Aura (Аура)"] = true,
+    ["Custom Fog (Туман)"] = true
+}
+
+local function IsFeatureAllowed(featureName)
+    if AccessTier == "Paid" then
+        return true
+    elseif AccessTier == "Free" then
+        return FreeAllowed[featureName] == true
+    end
+    return false
+end
+
+local Config = {
+    Aimbot = false,
+    AimSmoothness = 0,
+    AimPart = "Head",
+    SilentAim = false,
+    HitSoundEnabled = true,
+    HitSoundType = 1,
+    AutoGun = false,
+    GunDistance = 2000,
+    Noclip = false,
+    SpeedEnabled = false,
+    WalkSpeed = 16,
+    BhopEnabled = false,
+    BhopSpeed = 10.0,
+    AutoFarm = false,
+    FarmSpeed = 25,
+    ESP = false,
+    BulletTracers = false,
+    TracerColor = "White",
+    Wings = false,
+    ChinaHat = false,
+    Aura = false,
+    FogEnabled = false,
+    SkyColorEnabled = false,
+    CurrentDance = 0,
+    Theme = "Default"
+}
+
+local TracerColors = {
+    Red = Color3.fromRGB(255, 45, 45),
+    Black = Color3.fromRGB(15, 15, 18),
+    White = Color3.fromRGB(255, 255, 255)
+}
+
+local function PlayCustomHitSound(soundIdChoice)
+    if not Config.HitSoundEnabled then return end
+    local choice = soundIdChoice or Config.HitSoundType
+
+    local presets = {
+        [1] = { id = "rbxassetid://9119561046", pitch = 1.65, vol = 1.2 },
+        [2] = { id = "rbxassetid://6895079853", pitch = 1.0,  vol = 1.3 },
+        [3] = { id = "rbxassetid://9113083392", pitch = 1.0,  vol = 1.4 }
+    }
+
+    local p = presets[choice] or presets[1]
+    local s = Instance.new("Sound")
+    s.Name = "NursultanHitSound_" .. tostring(choice)
+    s.SoundId = p.id
+    s.Pitch = p.pitch
+    s.Volume = p.vol
+    s.Parent = SoundService
+
+    s.Ended:Connect(function()
+        s:Destroy()
+    end)
+    task.delay(2, function()
+        if s.Parent then s:Destroy() end
+    end)
+
+    s:Play()
+end
+
+local LastMurdererAlive = false
+RunService.Heartbeat:Connect(function()
+    if AccessTier == "None" then return end
+    local murderer = nil
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer then
+            local char = plr.Character
+            local bp = plr:FindFirstChild("Backpack")
+            local hasKnife = (char and char:FindFirstChild("Knife")) or (bp and bp:FindFirstChild("Knife"))
+            if hasKnife then
+                murderer = plr
+                break
+            end
+        end
+    end
+
+    local isAlive = false
+    if murderer and murderer.Character then
+        local hum = murderer.Character:FindFirstChildOfClass("Humanoid")
+        if hum and hum.Health > 0 then
+            isAlive = true
+        end
+    end
+
+    if LastMurdererAlive and not isAlive then
+        PlayCustomHitSound(Config.HitSoundType)
+    end
+    LastMurdererAlive = isAlive
+end)
+
+local function GetRole(player)
+    if not player or not player.Character then return "Innocent" end
+    local function hasTool(name)
+        if player.Backpack:FindFirstChild(name) then return true end
+        if player.Character:FindFirstChild(name) then return true end
+        return false
+    end
+    if hasTool("Knife") then return "Murderer" end
+    if hasTool("Gun") then return "Sheriff" end
+    return "Innocent"
+end
+
+local function GetMurderer()
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and GetRole(plr) == "Murderer" then
+            return plr
+        end
+    end
+    return nil
+end
+
+local function GetTargetAimPoint(character)
+    if not character then return nil end
+    if Config.AimPart == "Head" then
+        local head = character:FindFirstChild("Head")
+        if head then return head.Position end
+    elseif Config.AimPart == "Body" then
+        local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso") or character:FindFirstChild("HumanoidRootPart")
+        if torso then return torso.Position end
+    elseif Config.AimPart == "Legs" then
+        local leg = character:FindFirstChild("LeftFoot") or character:FindFirstChild("Left Leg") or character:FindFirstChild("RightFoot") or character:FindFirstChild("Right Leg")
+        if leg then return leg.Position end
+        local root = character:FindFirstChild("HumanoidRootPart")
+        if root then return root.Position - Vector3.new(0, 2.2, 0) end
+    end
+    local fallback = character:FindFirstChild("Head") or character:FindFirstChild("HumanoidRootPart")
+    return fallback and fallback.Position or nil
+end
+
+local function SpawnBulletTracer(startPos, endPos)
+    if not Config.BulletTracers or not startPos or not endPos then return end
+    local col = TracerColors[Config.TracerColor] or TracerColors.White
+    local dist = (endPos - startPos).Magnitude
+    if dist < 0.5 then return end
+
+    local tracerFolder = Workspace:FindFirstChild("NursultanTracers")
+    if not tracerFolder then
+        tracerFolder = Instance.new("Folder")
+        tracerFolder.Name = "NursultanTracers"
+        tracerFolder.Parent = Workspace
+    end
+
+    local beamPart = Instance.new("Part")
+    beamPart.Name = "BulletTracer"
+    beamPart.Anchored = true
+    beamPart.CanCollide = false
+    beamPart.CastShadow = false
+    beamPart.Material = Enum.Material.Neon
+    beamPart.Color = col
+    beamPart.Transparency = 0.15
+    beamPart.Size = Vector3.new(0.08, 0.08, dist)
+    beamPart.CFrame = CFrame.lookAt(startPos, endPos) * CFrame.new(0, 0, -dist / 2)
+    beamPart.Parent = tracerFolder
+
+    task.spawn(function()
+        for i = 1, 10 do
+            if not beamPart.Parent then break end
+            beamPart.Transparency = 0.15 + (i * 0.085)
+            task.wait(0.03)
+        end
+        if beamPart.Parent then
+            beamPart:Destroy()
+        end
+    end)
+end
+
+local function GetGunMuzzlePos()
+    local char = LocalPlayer.Character
+    if char then
+        local gun = char:FindFirstChild("Gun")
+        if gun then
+            local handle = gun:FindFirstChild("Handle") or gun:FindFirstChildWhichIsA("BasePart", true)
+            if handle then
+                return (handle.CFrame * CFrame.new(0, 0, -1.2)).Position
+            end
+        end
+        local rightArm = char:FindFirstChild("RightHand") or char:FindFirstChild("Right Arm")
+        if rightArm then
+            return (rightArm.CFrame * CFrame.new(0, -0.5, -1.5)).Position
+        end
+    end
+    return Camera.CFrame.Position
+end
+
+if CoreGui:FindFirstChild("NursultanMM2") then
+    CoreGui.NursultanMM2:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "NursultanMM2"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = CoreGui
+
+local Themes = {
+    Default = {
+        Bg = Color3.fromRGB(18, 20, 26),
+        Header = Color3.fromRGB(24, 27, 35),
+        Accent = Color3.fromRGB(85, 130, 255),
+        Text = Color3.fromRGB(235, 235, 240),
+        SubText = Color3.fromRGB(150, 155, 170)
+    },
+    NewYear = {
+        Bg = Color3.fromRGB(16, 28, 44),
+        Header = Color3.fromRGB(22, 40, 62),
+        Accent = Color3.fromRGB(100, 210, 255),
+        Text = Color3.fromRGB(240, 248, 255),
+        SubText = Color3.fromRGB(170, 205, 230)
+    },
+    Autumn = {
+        Bg = Color3.fromRGB(32, 20, 16),
+        Header = Color3.fromRGB(45, 28, 22),
+        Accent = Color3.fromRGB(235, 125, 45),
+        Text = Color3.fromRGB(250, 235, 220),
+        SubText = Color3.fromRGB(195, 160, 135)
+    }
+}
+
+local UIElements = {Panels = {}, Headers = {}, Accents = {}}
+
+local function MakeDraggable(handle, target, onTap)
+    local dragging = false
+    local dragMoved = false
+    local dragStart = Vector2.zero
+    local startPos = target.Position
+
+    handle.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragMoved = false
+            dragStart = Vector2.new(input.Position.X, input.Position.Y)
+            startPos = target.Position
+
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                    if not dragMoved and onTap then
+                        onTap()
+                    end
+                end
+            end)
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local current = Vector2.new(input.Position.X, input.Position.Y)
+            local delta = current - dragStart
+            if delta.Magnitude > 4 then
+                dragMoved = true
+            end
+            target.Position = UDim2.new(
+                startPos.X.Scale,
+                startPos.X.Offset + delta.X,
+                startPos.Y.Scale,
+                startPos.Y.Offset + delta.Y
+            )
+        end
+    end)
+end
+
+-- ==========================================
+-- ВАТЕРМАРКА
+-- ==========================================
+local Watermark = Instance.new("TextButton")
+Watermark.Name = "Watermark"
+Watermark.Size = UDim2.new(0, 345, 0, 26)
+Watermark.Position = UDim2.new(0, 12, 0, 12)
+Watermark.BackgroundColor3 = Themes.Default.Bg
+Watermark.BackgroundTransparency = 0.1
+Watermark.TextColor3 = Color3.fromRGB(255, 255, 255)
+Watermark.TextStrokeTransparency = 1
+Watermark.Font = Enum.Font.GothamBold
+Watermark.TextSize = 11
+Watermark.Text = "  NURSULTAN | Key System"
+Watermark.TextXAlignment = Enum.TextXAlignment.Left
+Watermark.AutoButtonColor = false
+Watermark.Parent = ScreenGui
+
+local WMCorner = Instance.new("UICorner", Watermark)
+WMCorner.CornerRadius = UDim.new(0, 5)
+local WMStroke = Instance.new("UIStroke", Watermark)
+WMStroke.Color = Color3.fromRGB(255, 255, 255)
+WMStroke.Thickness = 1.2
+table.insert(UIElements.Panels, Watermark)
+
+local fps = 60
+RunService.RenderStepped:Connect(function(dt)
+    fps = math.floor(1 / math.max(dt, 0.001))
+end)
+
+task.spawn(function()
+    while task.wait(0.5) do
+        local ping = 0
+        pcall(function()
+            ping = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())
+        end)
+        local tierLabel = AccessTier == "Paid" and "PAID" or (AccessTier == "Free" and "FREE" or "LOCKED")
+        Watermark.Text = string.format("  NURSULTAN [%s] | %s | FPS: %d | Ping: %dms", tierLabel, LocalPlayer.Name, fps, ping)
+        Watermark.TextColor3 = Color3.fromRGB(255, 255, 255)
+        Watermark.TextStrokeTransparency = 1
+    end
+end)
+
+-- ==========================================
+-- ОКНО КЛЮЧ-СИСТЕМЫ (Чёрно-белый стиль)
+-- ==========================================
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Name = "KeySystemFrame"
+KeyFrame.Size = UDim2.new(0, 320, 0, 195)
+KeyFrame.Position = UDim2.new(0.5, -160, 0.5, -97.5)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+KeyFrame.BackgroundTransparency = 0.05
+KeyFrame.Parent = ScreenGui
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 8)
+local KeyStroke = Instance.new("UIStroke", KeyFrame)
+KeyStroke.Color = Color3.fromRGB(255, 255, 255)
+KeyStroke.Thickness = 1.5
+
+local KeyHeader = Instance.new("TextLabel")
+KeyHeader.Size = UDim2.new(1, 0, 0, 34)
+KeyHeader.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+KeyHeader.Text = "NURSULTAN | KEY SYSTEM"
+KeyHeader.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyHeader.TextStrokeTransparency = 1
+KeyHeader.Font = Enum.Font.GothamBold
+KeyHeader.TextSize = 13
+KeyHeader.Parent = KeyFrame
+Instance.new("UICorner", KeyHeader).CornerRadius = UDim.new(0, 8)
+MakeDraggable(KeyHeader, KeyFrame)
+
+local KeyInput = Instance.new("TextBox")
+KeyInput.Size = UDim2.new(1, -24, 0, 34)
+KeyInput.Position = UDim2.new(0, 12, 0, 48)
+KeyInput.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+KeyInput.TextColor3 = Color3.fromRGB(0, 0, 0)
+KeyInput.PlaceholderText = "Введите ключ (Free или Paid)..."
+KeyInput.PlaceholderColor3 = Color3.fromRGB(90, 90, 90)
+KeyInput.Font = Enum.Font.GothamMedium
+KeyInput.TextSize = 11
+KeyInput.Text = ""
+KeyInput.ClearTextOnFocus = false
+KeyInput.Parent = KeyFrame
+Instance.new("UICorner", KeyInput).CornerRadius = UDim.new(0, 6)
+
+local KeyStatus = Instance.new("TextLabel")
+KeyStatus.Size = UDim2.new(1, -24, 0, 20)
+KeyStatus.Position = UDim2.new(0, 12, 0, 86)
+KeyStatus.BackgroundTransparency = 1
+KeyStatus.Text = "Free: ESP, Aim, Gun, Wings, Aura, Fog, Hat"
+KeyStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+KeyStatus.TextStrokeTransparency = 1
+KeyStatus.Font = Enum.Font.Gotham
+KeyStatus.TextSize = 10
+KeyStatus.Parent = KeyFrame
+
+local SubmitBtn = Instance.new("TextButton")
+SubmitBtn.Size = UDim2.new(0.47, -14, 0, 34)
+SubmitBtn.Position = UDim2.new(0, 12, 0, 114)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+SubmitBtn.TextColor3 = Color3.fromRGB(0, 0, 0)
+SubmitBtn.Font = Enum.Font.GothamBold
+SubmitBtn.TextSize = 12
+SubmitBtn.Text = "Активировать"
+SubmitBtn.Parent = KeyFrame
+Instance.new("UICorner", SubmitBtn).CornerRadius = UDim.new(0, 6)
+
+local FreeKeyBtn = Instance.new("TextButton")
+FreeKeyBtn.Size = UDim2.new(0.47, -14, 0, 34)
+FreeKeyBtn.Position = UDim2.new(0.53, 2, 0, 114)
+FreeKeyBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+FreeKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+FreeKeyBtn.Font = Enum.Font.GothamBold
+FreeKeyBtn.TextSize = 11
+FreeKeyBtn.Text = "Бесплатный ключ"
+FreeKeyBtn.Parent = KeyFrame
+Instance.new("UICorner", FreeKeyBtn).CornerRadius = UDim.new(0, 6)
+local FreeBtnStroke = Instance.new("UIStroke", FreeKeyBtn)
+FreeBtnStroke.Color = Color3.fromRGB(255, 255, 255)
+FreeBtnStroke.Thickness = 1
+
+local InfoBottom = Instance.new("TextLabel")
+InfoBottom.Size = UDim2.new(1, -24, 0, 22)
+InfoBottom.Position = UDim2.new(0, 12, 0, 156)
+InfoBottom.BackgroundTransparency = 1
+InfoBottom.Text = "Paid ключ открывает все функции"
+InfoBottom.TextColor3 = Color3.fromRGB(160, 160, 160)
+InfoBottom.Font = Enum.Font.Gotham
+InfoBottom.TextSize = 10
+InfoBottom.Parent = KeyFrame
+
+-- ==========================================
+-- ГЛАВНОЕ МЕНЮ (Открывается после ввода ключа)
+-- ==========================================
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 760, 0, 400)
+MainFrame.Position = UDim2.new(0.5, -380, 0.5, -200)
+MainFrame.BackgroundTransparency = 1
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+
+local UIScale = Instance.new("UIScale", MainFrame)
+local function UpdateScale()
+    local vp = Camera.ViewportSize
+    local sx = (vp.X * 0.92) / 760
+    local sy = (vp.Y * 0.82) / 435
+    UIScale.Scale = math.clamp(math.min(sx, sy), 0.55, 1.0)
+end
+UpdateScale()
+Camera:GetPropertyChangedSignal("ViewportSize"):Connect(UpdateScale)
+
+MakeDraggable(Watermark, Watermark, function()
+    if AccessTier == "None" then
+        KeyFrame.Visible = not KeyFrame.Visible
+    else
+        MainFrame.Visible = not MainFrame.Visible
+    end
+end)
+
+UserInputService.InputBegan:Connect(function(input, gp)
+    if not gp and (input.KeyCode == Enum.KeyCode.RightShift or input.KeyCode == Enum.KeyCode.Insert) then
+        if AccessTier == "None" then
+            KeyFrame.Visible = not KeyFrame.Visible
+        else
+            MainFrame.Visible = not MainFrame.Visible
+        end
+    end
+end)
+
+local SearchBox = Instance.new("TextBox")
+SearchBox.Size = UDim2.new(0, 175, 0, 26)
+SearchBox.Position = UDim2.new(0.5, -87.5, 1, 8)
+SearchBox.BackgroundColor3 = Themes.Default.Bg
+SearchBox.BackgroundTransparency = 0.1
+SearchBox.TextColor3 = Themes.Default.Text
+SearchBox.PlaceholderText = "Поиск..."
+SearchBox.PlaceholderColor3 = Themes.Default.SubText
+SearchBox.Font = Enum.Font.Gotham
+SearchBox.TextSize = 12
+SearchBox.Text = ""
+SearchBox.Parent = MainFrame
+Instance.new("UICorner", SearchBox).CornerRadius = UDim.new(0, 5)
+table.insert(UIElements.Panels, SearchBox)
+
+local ColumnsContainer = Instance.new("Frame")
+ColumnsContainer.Size = UDim2.new(1, 0, 1, 0)
+ColumnsContainer.BackgroundTransparency = 1
+ColumnsContainer.Parent = MainFrame
+
+local UIList = Instance.new("UIListLayout")
+UIList.FillDirection = Enum.FillDirection.Horizontal
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIList.Padding = UDim.new(0, 8)
+UIList.Parent = ColumnsContainer
+
+local AllModules = {}
+
+local function CreateColumn(title)
+    local Col = Instance.new("Frame")
+    Col.Size = UDim2.new(0, 142, 1, 0)
+    Col.BackgroundColor3 = Themes.Default.Bg
+    Col.BackgroundTransparency = 0.12
+    Col.Parent = ColumnsContainer
+    Instance.new("UICorner", Col).CornerRadius = UDim.new(0, 7)
+    table.insert(UIElements.Panels, Col)
+
+    local Header = Instance.new("TextLabel")
+    Header.Size = UDim2.new(1, 0, 0, 30)
+    Header.BackgroundColor3 = Themes.Default.Header
+    Header.BackgroundTransparency = 0.2
+    Header.Text = title
+    Header.TextColor3 = Themes.Default.Text
+    Header.Font = Enum.Font.GothamBold
+    Header.TextSize = 13
+    Header.Parent = Col
+    Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 7)
+    table.insert(UIElements.Headers, Header)
+
+    MakeDraggable(Header, MainFrame)
+
+    local Scroll = Instance.new("ScrollingFrame")
+    Scroll.Size = UDim2.new(1, -8, 1, -38)
+    Scroll.Position = UDim2.new(0, 4, 0, 34)
+    Scroll.BackgroundTransparency = 1
+    Scroll.ScrollBarThickness = 2
+    Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    Scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    Scroll.Parent = Col
+
+    local Layout = Instance.new("UIListLayout")
+    Layout.Padding = UDim.new(0, 3)
+    Layout.Parent = Scroll
+
+    local ColObj = {}
+
+    function ColObj:AddToggle(name, default, callback)
+        local state = default or false
+        local allowed = IsFeatureAllowed(name)
+
+        local Btn = Instance.new("TextButton")
+        Btn.Size = UDim2.new(1, 0, 0, 25)
+        Btn.BackgroundColor3 = Themes.Default.Header
+        Btn.BackgroundTransparency = state and 0.2 or 0.75
+        Btn.Text = "  " .. (allowed and name or (name .. " [PAID]"))
+        Btn.TextColor3 = allowed and (state and Themes.Default.Accent or Themes.Default.SubText) or Color3.fromRGB(115, 115, 125)
+        Btn.Font = Enum.Font.GothamMedium
+        Btn.TextSize = 11
+        Btn.T
